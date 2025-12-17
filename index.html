@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Mask Detection System - AI Capstone Project</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #a7c5ff, #e0f7fa);
+            color: #333;
+            line-height: 1.8;
+        }
+        header {
+            background: linear-gradient(rgba(0, 0, 139, 0.85), rgba(0, 123, 255, 0.9)), url('https://static.vecteezy.com/system/resources/previews/032/307/577/large_2x/ai-ai-generated-futuristic-blue-abstract-background-with-digital-network-grid-and-particles-ideal-for-technology-and-innovation-concepts-photo.jpg') center/cover no-repeat;
+            color: white;
+            padding: 180px 20px;
+            text-align: center;
+            box-shadow: inset 0 0 150px rgba(0,0,0,0.6);
+        }
+        header h1 {
+            font-size: 4.5em;
+            margin: 0;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.8);
+        }
+        header p {
+            font-size: 1.6em;
+            margin: 15px 0;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+        }
+        nav {
+            background-color: rgba(25, 25, 112, 0.95);
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        nav a {
+            color: white;
+            margin: 0 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2em;
+            transition: color 0.4s, transform 0.3s;
+        }
+        nav a:hover {
+            color: #00ffff;
+            transform: scale(1.1);
+        }
+        section {
+            padding: 90px 40px;
+            max-width: 1400px;
+            margin: 0 auto 60px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
+        }
+        h2 {
+            color: #00008b;
+            text-align: center;
+            font-size: 3.2em;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            width: 150px;
+            height: 6px;
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            display: block;
+            margin: 25px auto;
+            border-radius: 10px;
+        }
+        h3 {
+            color: #007bff;
+            font-size: 1.8em;
+            margin-top: 40px;
+        }
+        .intro-text {
+            text-align: center;
+            font-size: 1.3em;
+            max-width: 1000px;
+            margin: 0 auto 60px;
+        }
+        .content-text {
+            font-size: 1.2em;
+            max-width: 1000px;
+            margin: 30px auto;
+            text-align: justify;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.5s, box-shadow 0.5s;
+        }
+        .gallery img:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+        }
+        .member {
+            background: linear-gradient(135deg, #e6f2ff, #ffffff);
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.4s;
+        }
+        .member:hover {
+            transform: translateY(-15px);
+        }
+        .member h3 {
+            color: #007bff;
+            font-size: 2em;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 20px;
+            margin: 50px 0;
+        }
+        th, td {
+            padding: 25px;
+            background: linear-gradient(to right, #f0f8ff, #ffffff);
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        th {
+            background: linear-gradient(to right, #007bff, #00c6ff);
+            color: white;
+            border-radius: 15px 15px 0 0;
+        }
+        td {
+            border-radius: 0 0 15px 15px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+        .feature {
+            background: #f0f8ff;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+            margin: 70px 0;
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            border: none;
+        }
+        /* Live Demo Styles */
+        #demo-section {
+            text-align: center;
+        }
+        #demo-container {
+            position: relative;
+            width: 640px;
+            height: 480px;
+            border: 4px solid #007bff;
+            background: #000;
+            overflow: hidden;
+            margin: 40px auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        #demo-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        #demo-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        #demo-status {
+            margin: 20px 0;
+            font-size: 28px;
+            font-weight: bold;
+            min-height: 50px;
+        }
+        .with-mask { color: green; }
+        .no-mask { color: red; }
+        #demo-info {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #555;
+            font-size: 1.1em;
+        }
+        footer {
+            background: linear-gradient(135deg, #191970, #00008b);
+            color: white;
+            text-align: center;
+            padding: 60px;
+            font-size: 1.2em;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 3em; }
+            section { padding: 70px 20px; }
+            nav a { display: block; margin: 20px 0; }
+            #demo-container { width: 100%; height: auto; aspect-ratio: 4/3; }
+        }
+    </style>
+</head>
+<body>
+
+<header id="home">
+    <h1>Face Mask Detection System</h1>
+    <p>Revolutionary AI for Enhanced Campus Safety</p>
+    <p>Capstone Project by Group Bappu</p>
+    <p>Galaxy English Medium School, Fudam, Diu | Class XII A | 2025-26</p>
+    <p>Guided by: Mr. Priyank Ranjit Solanki</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#overview">Overview</a>
+    <a href="#team">Team</a>
+    <a href="#problem">Problem</a>
+    <a href="#howitworks">How It Works</a>
+    <a href="#benefits">Benefits</a>
+    <a href="#livedemo">Live Demo</a>
+    <a href="#solution">Solution</a>
+    <a href="#demo">Demo</a>
+    <a href="#testing">Testing</a>
+    <a href="#video">Video</a>
+</nav>
+
+<section id="overview">
+    <h2>Project Overview</h2>
+    <p class="intro-text">Our Face Mask Detection System is an innovative AI-powered solution developed to promote health and safety in educational institutions and public spaces. Using advanced computer vision and machine learning techniques, the system detects in real-time whether individuals are wearing face masks correctly, helping to prevent the spread of airborne infections.</p>
+    <p class="intro-text">This project was undertaken as part of the Class XII Computer Science capstone requirement, addressing a real-world problem observed in our school community: inconsistent mask compliance leading to recurring infections.</p>
+    
+    <div class="gallery">
+        <img src="https://static.vecteezy.com/system/resources/previews/032/307/577/large_2x/ai-ai-generated-futuristic-blue-abstract-background-with-digital-network-grid-and-particles-ideal-for-technology-and-innovation-concepts-photo.jpg" alt="Futuristic AI Technology">
+        <img src="https://www.mindinventory.com/blog/wp-content/uploads/2025/08/ai-in-education-use-cases-and-real-life-examples.webp" alt="AI in Education">
+        <img src="https://developer-blogs.nvidia.com/wp-content/uploads/2020/08/tlt-maskdetect.jpg" alt="Mask Detection in Action">
+    </div>
+</section>
+
+<section id="team">
+    <h2>Meet Our Innovative Team</h2>
+    <p class="intro-text">Group Bappu is a team of five passionate students from Class XII A, each bringing unique skills and dedication to successfully complete this AI project.</p>
+    
+    <div class="gallery">
+        <img src="https://edcircuit.com/wp-content/uploads/2025/01/DALLE-2025-01-22-125303-A-modern-classroom-with-fewer-diverse-students-using-AI-powered-technology-for-learning-The-setting-features-students-working-on-tablets-and-interact.webp" alt="Students Using AI">
+        <img src="https://www.upskillist.com/blog/content/images/size/w1200/2025/02/679cd6136671b2e00f485377-1738333489452.jpg" alt="Team Collaboration">
+        <img src="https://thumbs.dreamstime.com/b/high-school-education-girls-classroom-friends-documents-assessment-group-project-academic-development-students-401785728.jpg" alt="High School Team">
+        <img src="https://www.thoughtco.com/thmb/jGcftE2P-LWI53RrWDnZXI4rZtA=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/high-school-students-giving-presentation-whiteboard-in-classroom-595349239-5aa92da9642dca0036c79d85.jpg" alt="Project Presentation">
+    </div>
+
+    <div class="team">
+        <div class="member">
+            <h3>Viken Bakul</h3>
+            <p><strong>Project Leader & Designer</strong><br>Coordinated tasks, scheduled meetings, and designed the user flow and interface concepts.</p>
+        </div>
+        <div class="member">
+            <h3>Vandan Kantilal</h3>
+            <p><strong>Information Researcher, Data Expert & Communication Leader</strong><br>Researched sources, collected and prepared ethical data, and managed project documentation.</p>
+        </div>
+        <div class="member">
+            <h3>Jainil Nanji</h3>
+            <p><strong>Prototype Builder / Coder</strong><br>Built and trained the AI model using the selected platform.</p>
+        </div>
+        <div class="member">
+            <h3>Nirav Narayan</h3>
+            <p><strong>Tester</strong><br>Organized user testing sessions and collected valuable feedback for improvements.</p>
+        </div>
+        <div class="member">
+            <h3>Hitanshu Bamaniya</h3>
+            <p><strong>Video Producer</strong><br>Filmed team activities and edited the final presentation video.</p>
+        </div>
+    </div>
+</section>
+
+<section id="problem">
+    <h2>The Challenge We Address</h2>
+    <p class="content-text">In schools and institutions, recurring infections remain a concern due to inconsistent mask usage. Many individuals either forget to wear masks or use inadequate alternatives like handkerchiefs or scarves. Manual checking by staff is time-consuming, costly, and inconsistent, often leading to undetected violations and potential outbreaks.</p>
+    <p class="content-text">This problem disrupts academic schedules, affects student health, and places additional burden on administration and faculty.</p>
+    
+    <div class="gallery">
+        <img src="https://irp.cdn-website.com/6b538f4e/dms3rep/multi/School-masks-shutterstock_1806734899-med-scaled.jpg" alt="School Mask Compliance">
+        <img src="https://blogs.umsl.edu/news/files/2020/08/umsl-face-mask-818.jpg" alt="Campus Safety">
+        <img src="https://ung.edu/news/_uploads/images/articles/2021/08/210816-nigel-students-sting-wing-6249-1280.jpg" alt="Students on Campus">
+    </div>
+
+    <table>
+        <tr><th>What Users SAY</th><td>"How can we make this campus safer with reliable mask detection?"</td></tr>
+        <tr><th>What Users THINK</th><td>Worried about infections spreading due to carelessness.</td></tr>
+        <tr><th>What Users DO</th><td>Employ staff for manual checks and search for alternatives.</td></tr>
+        <tr><th>How Users FEEL</th><td>Stressed, anxious, doubtful, and overwhelmed.</td></tr>
+    </table>
+</section>
+
+<section id="howitworks">
+    <h2>How the System Works</h2>
+    <p class="content-text">Our Face Mask Detection System uses <strong>computer vision</strong> and <strong>deep learning</strong> techniques. It is built on a Convolutional Neural Network (CNN) model that has been trained on thousands of images of faces with and without masks.</p>
+    
+    <h3>Technical Process</h3>
+    <p class="content-text">1. <strong>Image Capture</strong>: The system uses live camera feed (from personal cameras or CCTV).</p>
+    <p class="content-text">2. <strong>Face Detection</strong>: First detects human faces in the frame using algorithms like Haar Cascades or MTCNN.</p>
+    <p class="content-text">3. <strong>Classification</strong>: The cropped face region is passed through the trained CNN model, which classifies it as "With Mask" or "Without Mask".</p>
+    <p class="content-text">4. <strong>Output & Action</strong>: Displays the result on-screen and can trigger alerts (sound, notification) for non-compliance.</p>
+    
+    <h3>Training Data</h3>
+    <p class="content-text">We collected hundreds of images ethically from team members and school sources (with permission). The dataset was balanced to include various lighting conditions, angles, skin tones, and mask types to reduce bias and improve accuracy.</p>
+    
+    <h3>Platform Used</h3>
+    <p class="content-text">The model was developed and trained using <strong>AI Connect by Stemrobo</strong>, an educational platform that simplifies AI model creation without complex coding.</p>
+    
+    <div class="gallery">
+        <img src="https://www.mdpi.com/applsci/applsci-13-00935/article_deploy/html/images/applsci-13-00935-g001.png" alt="Detection Process Flow">
+        <img src="https://ars.els-cdn.com/content/image/1-s2.0-S2772528621000352-gr003.jpg" alt="CNN Architecture Example">
+        <img src="https://www.mdpi.com/applsci/applsci-13-00935/article_deploy/html/images/applsci-13-00935-g011.png" alt="Real-Time Results">
+    </div>
+</section>
+
+<section id="benefits">
+    <h2>How It Helps & Benefits</h2>
+    <p class="content-text">This AI solution offers significant advantages over traditional manual monitoring:</p>
+    
+    <div class="features">
+        <div class="feature"><strong>24/7 Availability</strong><br>Works continuously without fatigue, unlike human monitors.</div>
+        <div class="feature"><strong>Cost Effective</strong><br>One-time investment reduces long-term staffing costs.</div>
+        <div class="feature"><strong>Improved Accuracy</strong><br>Consistent detection reduces human error and bias.</div>
+        <div class="feature"><strong>Scalability</strong><br>Easily deployable across multiple entry points and CCTV cameras.</div>
+        <div class="feature"><strong>Health Protection</strong><br>Early detection prevents potential outbreaks, protecting students and staff.</div>
+        <div class="feature"><strong>Peace of Mind</strong><br>Creates a safer environment, reducing anxiety for parents and faculty.</div>
+    </div>
+    
+    <p class="content-text">By automating compliance checks, institutions can focus resources on education while maintaining high health standards.</p>
+</section>
+
+<section id="livedemo">
+    <h2>Live Demo - Try It Now!</h2>
+    <p class="intro-text">Experience a simplified real-time face mask detector right in your browser! This demo uses TensorFlow.js and BlazeFace for lightweight face detection, combined with a simple color analysis around the mouth area to estimate mask presence.</p>
+    <p class="content-text" style="font-style:italic; color:#666;">Note: This is a simplified educational version for demonstration. It works best in good lighting and may not be 100% accurate with all mask types or angles. Allow camera access when prompted.</p>
+
+    <div id="demo-section">
+        <div id="demo-container">
+            <video id="demo-video" autoplay playsinline muted></video>
+            <canvas id="demo-overlay"></canvas>
+        </div>
+        <div id="demo-status">Initializing... Please allow camera access</div>
+        <div id="demo-info">Look at the camera. Green = Mask Detected ✓ | Red = No Mask Detected ✗</div>
+    </div>
+</section>
+
+<section id="solution">
+    <h2>Our Implemented Solution</h2>
+    <p class="content-text">After brainstorming multiple ideas (thermal sensors, crowding detection, etc.), we selected the Mask Detection Model for its perfect balance of high user value and feasibility.</p>
+    
+    <div class="gallery">
+        <img src="https://developer-blogs.nvidia.com/wp-content/uploads/2020/08/tlt-maskdetect.jpg" alt="Live Detection Demo">
+        <img src="https://www.mdpi.com/sustainability/sustainability-13-06900/article_deploy/html/images/sustainability-13-06900-g001.png" alt="Advanced Recognition">
+        <img src="https://ars.els-cdn.com/content/image/1-s2.0-S1532046421001775-ga1.jpg" alt="System Interface">
+    </div>
+</section>
+
+<section id="demo">
+    <h2>System Demonstration</h2>
+    <p class="content-text">Visual examples showing accurate detection in various real-world scenarios, including different lighting and partial occlusions.</p>
+    
+    <div class="gallery">
+        <img src="https://www.mdpi.com/applsci/applsci-13-00935/article_deploy/html/images/applsci-13-00935-g011.png" alt="Detection Grid">
+        <img src="https://www.mdpi.com/applsci/applsci-13-00935/article_deploy/html/images/applsci-13-00935-g001.png" alt="Video Stream Results">
+    </div>
+</section>
+
+<section id="testing">
+    <h2>Testing & Results</h2>
+    <p class="content-text">The prototype was tested with teachers, schoolmates, and team members. It successfully detected mask presence with high accuracy. Users appreciated the real-time feedback and suggested future enhancements like CCTV integration and handling hands-on-face cases.</p>
+    
+    <div class="gallery">
+        <img src="https://www.shutterstock.com/image-photo/young-boy-presenting-project-team-260nw-1088114150.jpg" alt="Student Presentation">
+        <img src="https://psu-gatsby-files-prod.s3.amazonaws.com/s3fs-public/styles/4_3_2000w/public/2024/10/generative-ai-1.jpg?h=76207c4d&itok=WcO5Hpe9" alt="AI Project Testing">
+    </div>
+</section>
+
+<section id="video">
+    <h2>Project Presentation Video</h2>
+    <div class="video-container">
+        <iframe src="https://drive.google.com/file/d/14TJzUOfuHNy_8WvDzSs15yu4Y3Adw9zi/preview" allowfullscreen></iframe>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Group Bappu - Galaxy English Medium School, Fudam, Diu</p>
+    <p>Supervised by Mr. Priyank Ranjit Solanki | Email: priyankranjit12@gmail.com</p>
+    <p>Advancing Health & Safety Through Artificial Intelligence</p>
+</footer>
+
+<!-- TensorFlow.js Libraries and Live Demo Script -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.0.7"></script>
+<script>
+    const video = document.getElementById('demo-video');
+    const canvas = document.getElementById('demo-overlay');
+    const ctx = canvas.getContext('2d');
+    const status = document.getElementById('demo-status');
+    const info = document.getElementById('demo-info');
+    canvas.width = 640;
+    canvas.height = 480;
+
+    async function setupCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } });
+            video.srcObject = stream;
+            video.play();
+            status.textContent = "Camera ready. Loading lightweight model...";
+        } catch (err) {
+            status.textContent = "Camera access denied or not available!";
+            status.className = "no-mask";
+            info.textContent = "Please allow camera permission and refresh the page.";
+            console.error(err);
+        }
+    }
+
+    async function runDetection() {
+        status.textContent = "Loading face detection model (BlazeFace)...";
+        const model = await blazeface.load();
+        status.textContent = "Model loaded! Detecting...";
+        info.textContent = "Look at the camera. Green = Mask Detected ✓ | Red = No Mask Detected ✗";
+
+        const detect = async () => {
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const predictions = await model.estimateFaces(video, false);
+
+            if (predictions.length > 0) {
+                const start = predictions[0].topLeft;
+                const end = predictions[0].bottomRight;
+                const landmarks = predictions[0].landmarks;
+
+                const nose = landmarks[2];
+                const mouthLeft = landmarks[4];
+                const mouthRight = landmarks[5];
+                const mouthX = (mouthLeft[0] + mouthRight[0]) / 2;
+                const mouthY = (nose[1] + mouthLeft[1] + mouthRight[1]) / 3 + 20;
+
+                let totalBrightness = 0;
+                let count = 0;
+                const sampleSize = 30;
+                const half = sampleSize / 2;
+                for (let dx = -half; dx < half; dx += 5) {
+                    for (let dy = -half; dy < half; dy += 5) {
+                        const x = Math.round(mouthX + dx);
+                        const y = Math.round(mouthY + dy);
+                        if (x > 0 && x < canvas.width && y > 0 && y < canvas.height) {
+                            const pixel = ctx.getImageData(x, y, 1, 1).data;
+                            const brightness = (pixel[0] + pixel[1] + pixel[2]) / 3;
+                            totalBrightness += brightness;
+                            count++;
+                        }
+                    }
+                }
+
+                if (count > 0) {
+                    const avg = totalBrightness / count;
+                    const isMasked = avg < 100; // Adjust threshold if needed
+                    status.textContent = isMasked ? "Mask Detected ✓" : "No Mask Detected ✗";
+                    status.className = isMasked ? "with-mask" : "no-mask";
+
+                    ctx.strokeStyle = isMasked ? "green" : "red";
+                    ctx.lineWidth = 4;
+                    ctx.strokeRect(start[0], start[1], end[0] - start[0], end[1] - start[1]);
+                }
+            } else {
+                status.textContent = "No face detected";
+                status.className = "";
+            }
+            requestAnimationFrame(detect);
+        };
+        detect();
+    }
+
+    async function startDemo() {
+        await setupCamera();
+        if (video.srcObject) {
+            await runDetection();
+        }
+    }
+
+    startDemo();
+</script>
+
+</body>
+</html>
